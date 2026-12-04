@@ -51,6 +51,21 @@ This GRF includes railway signals used by Norwegian railway:
 * Shunting doesn't really happen in openttd.  Still, shunting signals provide a varied look. They are not meant to be seen from a long distance, and will not be effective on a line.  Consider them for signalling around depots, turning loops and similar low-speed areas.
 * Simplified signals may be used on low-traffic sidelines where efficiency is not so important. In the game all signals cost the same, in the real world simple is cheaper.  
 
+### Intersignal distance with aspect limited braking
+Fast trains have long braking distances.  With aspect limited braking and 4 aspect signalling, the best green signal means there are 3 intersignal distances before the train _may_ need to stop at a red light.  If the full speed braking distance is longer than that, the train cannot run at full speed.  The solution is to move the signals farther apart.
+
+Some experiences:
+km/h   dist
+270       8
+300      10
+320      12
+
+A fast train catching up with a slower one, will reach a second-best green signal.  With only two intersignal distances for braking, it slows down and is prevented from catching up.  Slowing instead of stopping saves energy and cost.
+
+Three aspect signalling gives only two intersignal distances before the train may have to stop, so longer gaps are necessary to allow high speed. 
+
+Two aspect signalling makes it hard to maintain high speed; a train getting a green light _may_ still need to stop at the next signal.
+
 ### Requirements
 * This GRF requires a non-standard version of OpenTTD which supports the signal graphics and multi-aspect features such as [JGR's patchpack](https://github.com/JGRennison/OpenTTD-patches) v0.43.0 or later.
 * Realistic braking must be enabled for multi-aspect signalling to be enabled.
