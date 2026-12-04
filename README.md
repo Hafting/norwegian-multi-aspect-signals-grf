@@ -10,6 +10,7 @@ This GRF includes railway signals used by Norwegian railway:
 * Combined main and dwarf signal
 * 2-aspect signals (red, white) and distant signals (violet+white) for level crossings
 * 2-aspect simplified/temporary signal (red, green).   
+* Planned: optional extrazoom graphics
 
 ### Use cases
 
@@ -29,7 +30,7 @@ This GRF includes railway signals used by Norwegian railway:
 * Under Vehicle→Physics:
 * Set Train acceleration mode to Realistic
 * Set Train braking model to Realistic. You can't use multi-aspect signals without this one.
-* Set Realistic train braking is aspect limited to On
+* Set Realistic train braking is aspect limited to On, for realism. Properly spaced multi-aspect signals is then needed to allow the highest speeds.
 * Set Limit train acceleration to On
 * Optionally set the weight multiplier for freight.  That may make proper signalling more important. 
 
@@ -44,7 +45,7 @@ This GRF includes railway signals used by Norwegian railway:
 * Combined main and shunting signal.  A main signal, with a shunting signal at the ground. To be used in front of a fork, where at least one way uses shunt signals and another uses colored signals.  
 #### Using them in-game
 * When adding signals, 4 aspect signals are default. The signal dialog has a pull down menu where you may select the other types.
-* For easy use, use the 4-aspect signals only.  For a more varied look, consider the other variants. The 4-aspect signals are still what you want for the busiest lines.
+* For easy use, use the 4-aspect signals only.  For a more varied look, consider the other variants. The 4-aspect signals are still what you want for the fastest trains.
 * Use 3-aspect main signals, if you prefer their look.  Optionally place some distant signals manually. Placing a distant signal for every main signal approach the efficiency of the 4-aspect signals, but this could be a lot of work. A distant signal informs of the next signal down the line. So, don't get any other signal (or crossing lines) between the distant signal and the main signal it is supposed to repeat. 
 * Level crossing may be protected by level crossing signals. The signals will work with or without a level crossing, but crossings are what they are meant for. The distant signals inform train drivers about the crossing before they get there, letting them adjust speed accordingly. Also, they let you see violet signals. Again, no other signal between the distant signal and the crossing signal it repeats.
 * Shunting doesn't really happen in openttd.  Still, shunting signals provide a varied look. They are not meant to be seen from a long distance, and will not be effective on a line.  Consider them for signalling around depots, turning loops and similar low-speed areas.
@@ -73,5 +74,6 @@ This GRF includes railway signals used by Norwegian railway:
 
 ### Credits
 
-* The newgrf is based on J.G. Rennisons multi-aspect-signals-grf
+* The newgrf is based on J.G. Rennisons multi-aspect-signals-grf. 8-bit graphics are rearranged versions of his UK signals
+* Optional extrazoom signals are based on the OpenGFX2 High Def baseset by Zephyris. 
 * The signals are a subset of signals used by Norwegian railroad. See https://orv.banenor.no/trafikkregler-for-jernbanenettet/kapittel-8/
