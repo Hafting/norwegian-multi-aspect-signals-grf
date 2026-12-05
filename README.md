@@ -50,8 +50,19 @@ This GRF includes railway signals used by Norwegian railway:
 * Level crossing may be protected by level crossing signals. The signals will work with or without a level crossing, but crossings are what they are meant for. The distant signals inform train drivers about the crossing before they get there, letting them adjust speed accordingly. Also, they let you see violet signals. Again, no other signal between the distant signal and the crossing signal it repeats.
 * Shunting doesn't really happen in openttd.  Still, shunting signals provide a varied look. They are not meant to be seen from a long distance, and will not be effective on a line.  Consider them for signalling around depots, turning loops and similar low-speed areas.
 * Simplified signals may be used on low-traffic sidelines where efficiency is not so important. In the game all signals cost the same, in the real world simple is cheaper.  
+#### Avoiding 32bpp extrazoom graphics
+The newgrf contains both 8-bit graphics and 32-bit graphics supporting the 4x zoom level.  The 32-bit graphics are used by default, if supported by the game/platform.  But some people wants to see the low resolution 8-bit graphics. Perhaps because they use a 8-bit base set, and then zooming in on a pixellated world looks strange if the signals are the only high-resolution parts.   
 
-### Intersignal distance with aspect limited braking
+To get the 8-bit graphics, force the game to use an 8-bit blitter. Like this:
+
+openttd-jgrpp -b 8bpp-simple
+or
+openttd-jgrpp -b 8bpp-optimized
+
+Alternatively, recompile the newgrf without the alternative sprites blocks.
+ 
+
+#### Intersignal distance with aspect limited braking
 Fast trains have long braking distances.  With aspect limited braking and 4 aspect signalling, the best green signal means there are 3 intersignal distances before the train _may_ need to stop at a red light.  If the full speed braking distance is longer than that, the train cannot run at full speed.  The solution is to move the signals farther apart.
 
 Some experiences:
@@ -90,5 +101,5 @@ Two aspect signalling makes it hard to maintain high speed; a train getting a gr
 ### Credits
 
 * The newgrf is based on J.G. Rennisons multi-aspect-signals-grf. 8-bit graphics are rearranged versions of his UK signals
-* Optional extrazoom signals are based on the OpenGFX2 High Def baseset by Zephyris. 
+* Extrazoom signals are based on the OpenGFX2 High Def baseset by Zephyris. 
 * The signals are a subset of signals used by Norwegian railroad. See https://orv.banenor.no/trafikkregler-for-jernbanenettet/kapittel-8/

@@ -35,14 +35,6 @@ grf {
             };
         }
     }
-    param {
-        param_extrazoom {
-            type: bool;
-            name: string(STR_PARAM_EXTRAZOOM_NAME);
-            desc: string(STR_PARAM_EXTRAZOOM_DESC);
-            def_value: 1;
-        }
-    }
 }
 
 if (!extended_feature_test("action3_signals_custom_signal_sprites")) {
@@ -94,6 +86,7 @@ Fetched from opengfx2
 // Template for a (0, 0)-based matrix of standard size sprites, with 1px border
 // xindex: horizontal position in matrix
 // yindex: vertical position in matrix
+/* Picks one particular sprite from a set */
 template template_sprite_matrix(w, h, ox, oy, xindex, yindex, z) {
         [(1+xindex*(1+w))*z, (1+yindex*(1+h))*z, w*z, h*z, ox*z, oy*z ]
 }
@@ -102,6 +95,11 @@ template template_sprite_matrix(w, h, ox, oy, xindex, yindex, z) {
   second last (yindex) pick signal orientation. xindex: red or green
 */
 // Infrastructure: signals base
+/* Picks 16 signal sprites, red and green in 8 directions
+   Different templates needed for:
+    * 3-aspect signals
+    * 4-aspect signals
+ */
 template template_signals_base(z, x) {
         template_sprite_matrix(22, 30, -7, -28, x+0, 0, z)
         template_sprite_matrix(22, 30, -7, -28, x+1, 0, z)
@@ -120,6 +118,25 @@ template template_signals_base(z, x) {
         template_sprite_matrix(22, 30, -7, -28, x+0, 7, z)
         template_sprite_matrix(22, 30, -7, -28, x+1, 7, z)
 }
+
+/*
+New template that pick a single signal (8 sprites) instead
+of red+green.  So use 3 of these for 3-aspect, and so on.
+z==4 only
+x picks a column of signals from the sheet
+*/
+
+template template_8signals(x) {
+        template_sprite_matrix(22, 30, -7, -28, x, 0, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 1, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 2, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 3, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 4, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 5, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 6, 4)
+        template_sprite_matrix(22, 30, -7, -28, x, 7, 4)
+}
+
 
 /* compiles. Not in use yet. picks signal sprites. */
 
@@ -176,6 +193,9 @@ template tmpl_pbs4_signals(x,y) {
     [x + 223, y, 7, 25, -3, -23] // n-s   
 }
 
+
+
+/* End of test */
 
 spriteset (signals_block_red,   "gfx/light-generic.png") { tmpl_signals(10, 50) }
 spriteset (signals_block_green, "gfx/light-generic.png") { tmpl_signals(40, 50) }
@@ -260,6 +280,17 @@ spriteset (signals_combined_oneway_shunt, "gfx/light-combined.png") { tmpl_signa
 //spriteset (signals_combined_oneway_yy_short,    "gfx/light-combined-short.png") { tmpl_signals_combined(40, 250) }
 //spriteset (signals_combined_oneway_shunt_short, "gfx/light-combined-short.png") { tmpl_signals_combined(10, 300) }
 
+/*
+Test. extract extrazoom signals from unmodified OpenGFX2
+alternative_sprites(<identifier>, <zoom_level>, <type> [, <filename> [, <mask_filename>] ] ) {
+	<list_of_realsprites>
+}
+*/
+
+alternative_sprites (signals_pbs_oneway_red, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, /* "gfx/pre_light_base_32bpp.png" */ "../OpenGFX2/graphics/signals/256/exp3.png" ) { template_8signals(2) }
+alternative_sprites (signals_pbs_oneway_green, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/pre_light_base_32bpp.png") { template_8signals(3) }
+alternative_sprites (signals_pbs_oneway_y, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/path_light_base_32bpp.png") { template_8signals(3) }
+
 
 switch(FEAT_SIGNALS, SELF, signal_switch_block_traditional, [
         STORE_TEMP(hasbit(extra_callback_info2, 24) ? param[10] : 0, 0x100),
@@ -292,6 +323,7 @@ switch(FEAT_SIGNALS, SELF, signal_switch_pbs_oneway, [
     1: signals_pbs_oneway_green;
     2: signals_pbs_oneway_y;
     signals_pbs_oneway_green; //default, catches unused higher aspects
+
 }
 
 //Main signals, 4 aspect

@@ -12,9 +12,6 @@ STR_PBS_HEIGHT_NORMAL                       :Normal
 STR_PBS_HEIGHT_CLEARANCE                    :Depending on available vertical clearance
 STR_PBS_HEIGHT_SHORT                        :Short
 
-STR_PARAM_EXTRAZOOM_NAME                    :Use extrazoom graphics for 2x and 4x zoom
-STR_PARAM_EXTRAZOOM_DESC                    :When enabled, detailed graphics are provided for the 2x and 4x zoom levels. Most people want this. Those preferring and using a baseset without extrazoom graphics, may want to turn this off in order to avoid an odd mix of high-resolution and pixellated graphics.    
-
 STR_UNSUPPORTED_VERSION                     :Requires an OpenTTD version which supports this feature such as JGR's patchpack v0.48.0 or later.
 
 STR_UNSUPPORTED_VERTICAL_CLEARANCE          :This OpenTTD version does not support checking the vertical clearance above signals, this requires a version such as JGR's patchpack v0.52.2 or later.
