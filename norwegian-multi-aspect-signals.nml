@@ -287,9 +287,13 @@ alternative_sprites(<identifier>, <zoom_level>, <type> [, <filename> [, <mask_fi
 }
 */
 
-alternative_sprites (signals_pbs_oneway_red, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, /* "gfx/pre_light_base_32bpp.png" */ "../OpenGFX2/graphics/signals/256/exp3.png" ) { template_8signals(2) }
-alternative_sprites (signals_pbs_oneway_green, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/pre_light_base_32bpp.png") { template_8signals(3) }
-alternative_sprites (signals_pbs_oneway_y, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/path_light_base_32bpp.png") { template_8signals(3) }
+alternative_sprites (signals_pbs_oneway_red, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hovedsignal.png" ) { template_8signals(3) }
+alternative_sprites (signals_pbs_oneway_green, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hovedsignal.png") { template_8signals(5) }
+alternative_sprites (signals_pbs_oneway_y, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hovedsignal.png") { template_8signals(4) }
+
+alternative_sprites (signals_pbs_red, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hovedsignal.png" ) { template_8signals(0) }
+alternative_sprites (signals_pbs_green, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hovedsignal.png") { template_8signals(2) }
+alternative_sprites (signals_pbs_y, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/hovedsignal.png") { template_8signals(1) }
 
 
 switch(FEAT_SIGNALS, SELF, signal_switch_block_traditional, [

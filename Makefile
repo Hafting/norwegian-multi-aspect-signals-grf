@@ -1,11 +1,19 @@
 NMLC = nmlc
 
-.PHONY: default bundle
+PNGS = gfx/light-generic.png gfx/light-norwegian.png gfx/light-combined.png gfx/shunt.png gfx/hovedsignal.png
 
-default:
+.PHONY: bundle
+
+norwegian-multi-aspect-signals.grf: norwegian-multi-aspect-signals.nml $(PNGS)
 	$(NMLC) norwegian-multi-aspect-signals.nml --nfo=norwegian-multi-aspect-signals.nfo --grf=norwegian-multi-aspect-signals.grf
 
-bundle: default
+gfx/hovedsignal.png: gfx/hovedsignal.svg
+	inkscape gfx/hovedsignal.svg --export-filename=gfx/hovedsignal.png --export-height=996
+
+
+
+
+bundle: norwegian-multi-aspect-signals.grf
 	mkdir -p norwegian-multi-aspect-signals
 	cp norwegian-multi-aspect-signals.grf norwegian-multi-aspect-signals
 	cp README.md norwegian-multi-aspect-signals/readme.txt
