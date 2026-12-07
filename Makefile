@@ -1,6 +1,6 @@
 NMLC = nmlc
 
-PNGS = gfx/light-generic.png gfx/light-norwegian.png gfx/light-combined.png gfx/shunt.png gfx/hovedsignal.png gfx/tolys2.png
+PNGS = gfx/light-generic.png gfx/light-norwegian.png gfx/light-combined.png gfx/shunt.png gfx/hovedsignal.png gfx/forenkla.png
 
 .PHONY: bundle
 
@@ -10,8 +10,8 @@ norwegian-multi-aspect-signals.grf: norwegian-multi-aspect-signals.nml $(PNGS)
 gfx/hovedsignal.png: gfx/hovedsignal.svg
 	inkscape gfx/hovedsignal.svg --export-filename=gfx/hovedsignal.png --export-height=996
 
-gfx/tolys2.png: gfx/tolys2.svg
-	inkscape gfx/tolys2.svg --export-filename=gfx/tolys2.png --export-height=996
+gfx/forenkla.png: gfx/forenkla.svg
+	inkscape gfx/forenkla.svg --export-filename=gfx/forenkla.png --export-height=996
 
 
 bundle: norwegian-multi-aspect-signals.grf

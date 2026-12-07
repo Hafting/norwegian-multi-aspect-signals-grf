@@ -271,10 +271,14 @@ spriteset (signals_dist_yelgreen_ow,     "gfx/light-norwegian.png") { tmpl_pbs_s
 spriteset (signals_dist_lvl_violet_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 424) }
 spriteset (signals_dist_lvl_white_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 424) }
 
+//extrazoom sprites for twolamp signals
+alternative_sprites (signals_tmp_red,      ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forenkla.png") { template_8signals(0) }
+alternative_sprites (signals_tmp_green,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forenkla.png") { template_8signals(1) }
+alternative_sprites (signals_tmp_red_ow,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forenkla.png") { template_8signals(3) }
+alternative_sprites (signals_tmp_green_ow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forenkla.png") { template_8signals(4) }
 
 
-
-
+//old stuff from the uk multi aspect grf
 //spriteset (signals_pbs_oneway_red_short,   "gfx/light-generic.png") { tmpl_pbs_signals(10, 332) }
 //spriteset (signals_pbs_oneway_green_short, "gfx/light-generic.png") { tmpl_pbs_signals(26, 332) }
 
