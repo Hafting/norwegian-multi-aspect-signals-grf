@@ -289,6 +289,13 @@ alternative_sprites (signals_lvlcross_white,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BP
 alternative_sprites (signals_lvlcross_red_ow,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(3) }
 alternative_sprites (signals_lvlcross_white_ow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(4) }
 
+alternative_sprites (signals_dist_lvl_violet,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(0) }
+alternative_sprites (signals_dist_lvl_white,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(1) }
+alternative_sprites (signals_dist_lvl_violet_ow,ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(3) }
+alternative_sprites (signals_dist_lvl_white_ow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(4) }
+
+
+
 //old stuff from the uk multi aspect grf
 //spriteset (signals_pbs_oneway_red_short,   "gfx/light-generic.png") { tmpl_pbs_signals(10, 332) }
 //spriteset (signals_pbs_oneway_green_short, "gfx/light-generic.png") { tmpl_pbs_signals(26, 332) }
