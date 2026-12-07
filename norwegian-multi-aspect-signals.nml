@@ -228,8 +228,8 @@ spriteset (signals_pbs4_yy,           "gfx/light-norwegian.png") { tmpl_pbs4_sig
 spriteset (signals_pbs4_oneway_y,     "gfx/light-norwegian.png") { tmpl_pbs4_signals(10, 548) }
 spriteset (signals_pbs4_oneway_yy,    "gfx/light-norwegian.png") { tmpl_pbs4_signals(26, 548) }
 
-
-//Two-lamp signals for dist.signals, level crossing and simple/tmp signals
+/*
+//Two-lamp signals for dist.signals, level crossing and simple/tmp signals OBSOLETE
 spriteset (signals_twolamp_red,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 271) }
 spriteset (signals_twolamp_green,    "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 271) }
 spriteset (signals_twolamp_yellow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 302) }
@@ -237,13 +237,42 @@ spriteset (signals_twolamp_yelgreen, "gfx/light-norwegian.png") { tmpl_pbs_signa
 spriteset (signals_twolamp_white,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 332) }
 spriteset (signals_twolamp_violet,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 332) }
 
-//Two-lamp oneway signals
+//Two-lamp oneway signals OBSOLETE
 spriteset (signals_twolamp_red_ow,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 363) }
 spriteset (signals_twolamp_green_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 363) }
 spriteset (signals_twolamp_yellow_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 394) }
 spriteset (signals_twolamp_yelgreen_ow, "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 394) }
 spriteset (signals_twolamp_white_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 424) }
 spriteset (signals_twolamp_violet_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 424) }
+*/
+
+//Some two-lamp spritesets uses the same 8bit sprites. 
+//But separate sets, for they have different 32-bit extrazoom sprites. In extrazoom, we see the 
+//glass color of the unlit lamp too. In 8-bit, "green with unlit yellow" and "green with unlit red"
+//uses the same sprite.
+spriteset (signals_tmp_red,           "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 271) }
+spriteset (signals_tmp_green,         "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 271) }
+spriteset (signals_lvlcross_red,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 271) }
+spriteset (signals_lvlcross_white,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 332) }
+spriteset (signals_dist_green,        "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 271) }
+spriteset (signals_dist_yellow,       "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 302) }
+spriteset (signals_dist_yelgreen,     "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 302) }
+spriteset (signals_dist_lvl_violet,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 332) }
+spriteset (signals_dist_lvl_white,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 332) }
+
+//And again with one-way signs:
+spriteset (signals_tmp_red_ow,           "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 363) }
+spriteset (signals_tmp_green_ow,         "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 363) }
+spriteset (signals_lvlcross_red_ow,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 363) }
+spriteset (signals_lvlcross_white_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 424) }
+spriteset (signals_dist_green_ow,        "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 363) }
+spriteset (signals_dist_yellow_ow,       "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 394) }
+spriteset (signals_dist_yelgreen_ow,     "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 394) }
+spriteset (signals_dist_lvl_violet_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 424) }
+spriteset (signals_dist_lvl_white_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 424) }
+
+
+
 
 
 //spriteset (signals_pbs_oneway_red_short,   "gfx/light-generic.png") { tmpl_pbs_signals(10, 332) }
@@ -393,16 +422,16 @@ switch(FEAT_SIGNALS, SELF, signal_switch_tmp_pbs, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
         (extra_callback_info2 & 0x000000FF)
     ]) {
-    0: signals_twolamp_red; //STOP
-    signals_twolamp_green; //GO
+    0: signals_tmp_red; //STOP
+    signals_tmp_green; //GO
 }
 
 switch(FEAT_SIGNALS, SELF, signal_switch_tmp_pbs_oneway, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
         (extra_callback_info2 & 0x000000FF)
     ]) {
-     0: signals_twolamp_red_ow; //STOP
-    signals_twolamp_green_ow; //GO 
+     0: signals_tmp_red_ow; //STOP
+    signals_tmp_green_ow; //GO 
 }
 
 
@@ -413,16 +442,16 @@ switch(FEAT_SIGNALS, SELF, signal_switch_levelcross_pbs, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
         (extra_callback_info2 & 0x000000FF)
     ]) {
-    0: signals_twolamp_red; //Level crossing closed for trains
-    signals_twolamp_white;  //Level crossing open for trains
+    0: signals_lvlcross_red; //Level crossing closed for trains
+    signals_lvlcross_white;  //Level crossing open for trains
 }
 
 switch(FEAT_SIGNALS, SELF, signal_switch_levelcross_pbs_oneway, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
         (extra_callback_info2 & 0x000000FF)
     ]) {
-    0: signals_twolamp_red_ow; //Level crossing closed for trains
-    signals_twolamp_white_ow;  //Level crossing open for trains
+    0: signals_lvlcross_red_ow; //Level crossing closed for trains
+    signals_lvlcross_white_ow;  //Level crossing open for trains
 }
 
 //Distant level crossing signals
@@ -436,8 +465,8 @@ switch(FEAT_SIGNALS, SELF, signal_switch_dist_levelcross_pbs, [
         (extra_callback_info2 & 0x000000FF)
     ]) {
 
-    0..2: signals_twolamp_violet; //Level crossing closed for trains
-    signals_twolamp_white;  //Level crossing open for trains
+    0..2: signals_dist_lvl_violet; //Level crossing closed for trains
+    signals_dist_lvl_white;  //Level crossing open for trains
 
 
 /*  TEST SETUP and oddball results. Distant signals are tricky.
@@ -471,8 +500,8 @@ switch(FEAT_SIGNALS, SELF, signal_switch_dist_levelcross_pbs_oneway, [
     3: signals_twolamp_yelgreen;  //in front of white lvl signal, train allocated a path
     signals_twolamp_white_ow;  //don't happen
 */
-    0..2: signals_twolamp_violet_ow; //Train just passed, this signal or the main one.
-    signals_twolamp_white_ow;    //In front of a white(GO) main signal
+    0..2: signals_dist_lvl_violet_ow; //Train just passed, this signal or the main one.
+    signals_dist_lvl_white_ow;    //In front of a white(GO) main signal
 }
 
 /*
@@ -495,11 +524,11 @@ switch(FEAT_SIGNALS, SELF, signal_switch_distant_pbs, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
         (extra_callback_info2 & 0x000000FF)
     ]) {
-    0: signals_twolamp_yellow;   //This state when a train just passed the signal post
-    1: signals_twolamp_green;    //Path gets reserved to a green full speed signal
-    2: signals_twolamp_yellow;   //Path gets reserved to a red stop signal
-    3: signals_twolamp_yelgreen; //Path gets reserved to a green slow signal (first extra aspect)
-    signals_twolamp_green;       //Other cases, should not happen (load a 5-aspect signal grf)
+    0: signals_dist_yellow;   //This state when a train just passed the signal post
+    1: signals_dist_green;    //Path gets reserved to a green full speed signal
+    2: signals_dist_yellow;   //Path gets reserved to a red stop signal
+    3: signals_dist_yelgreen; //Path gets reserved to a green slow signal (first extra aspect)
+    signals_dist_green;       //Other cases, should not happen (load a 5-aspect signal grf)
 }
 
 //Distant signals, one way
@@ -508,11 +537,11 @@ switch(FEAT_SIGNALS, SELF, signal_switch_distant_pbs_oneway, [
         (extra_callback_info2 & 0x000000FF)
     ]) {
 
-    0: signals_twolamp_yellow_ow;   //This state when a train just passed the signal post
-    1: signals_twolamp_green_ow;    //Path gets reserved to a green full speed signal
-    2: signals_twolamp_yellow_ow;   //Path gets reserved to a red stop signal
-    3: signals_twolamp_yelgreen_ow; //Path gets reserved to a green slow signal (first extra aspect)
-    signals_twolamp_green_ow;       //Other cases, should not happen (load a 5-aspect signal grf)
+    0: signals_dist_yellow_ow;   //This state when a train just passed the signal post
+    1: signals_dist_green_ow;    //Path gets reserved to a green full speed signal
+    2: signals_dist_yellow_ow;   //Path gets reserved to a red stop signal
+    3: signals_dist_yelgreen_ow; //Path gets reserved to a green slow signal (first extra aspect)
+    signals_dist_green_ow;       //Other cases, should not happen (load a 5-aspect signal grf)
 
 }
 
