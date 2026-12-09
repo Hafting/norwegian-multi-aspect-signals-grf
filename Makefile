@@ -1,6 +1,6 @@
 NMLC = nmlc
 
-PNGS = gfx/light-generic.png gfx/light-norwegian.png gfx/light-combined.png gfx/shunt.png gfx/hovedsignal.png gfx/forenkla.png gfx/forsignal.png gfx/planovergangsignal.png gfx/forsignal-planovergang.png gfx/dobbeltsignal.png
+PNGS = gfx/light-generic.png gfx/light-norwegian.png gfx/light-combined.png gfx/shunt.png gfx/hovedsignal.png gfx/forenkla.png gfx/forsignal.png gfx/planovergangsignal.png gfx/forsignal-planovergang.png gfx/dobbeltsignal.png gfx/dobbelt_enveis.png
 
 .PHONY: bundle
 

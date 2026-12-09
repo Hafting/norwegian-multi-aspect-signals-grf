@@ -294,8 +294,17 @@ alternative_sprites (signals_dist_lvl_white,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BP
 alternative_sprites (signals_dist_lvl_violet_ow,ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(3) }
 alternative_sprites (signals_dist_lvl_white_ow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(4) }
 
-//under development
-alternative_sprites (signals_pbs4_oneway_y,     ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbeltsignal.png") { template_8signals(1) }
+//4 aspect path signals, oneway
+alternative_sprites (signals_pbs4_oneway_red,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbelt_enveis.png") { template_8signals(0) }
+alternative_sprites (signals_pbs4_oneway_y,     ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbelt_enveis.png") { template_8signals(1) }
+alternative_sprites (signals_pbs4_oneway_yy,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbelt_enveis.png") { template_8signals(2) }
+alternative_sprites (signals_pbs4_oneway_green, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbelt_enveis.png") { template_8signals(3) }
+
+//4 aspect path signals, two-way
+alternative_sprites (signals_pbs4_red,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbeltsignal.png") { template_8signals(0) }
+alternative_sprites (signals_pbs4_y,     ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbeltsignal.png") { template_8signals(1) }
+alternative_sprites (signals_pbs4_yy,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbeltsignal.png") { template_8signals(2) }
+alternative_sprites (signals_pbs4_green, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/dobbeltsignal.png") { template_8signals(3) }
 
 
 //old stuff from the uk multi aspect grf
