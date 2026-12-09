@@ -10,7 +10,8 @@ This GRF includes railway signals used by Norwegian railway:
 * Combined main and dwarf signal
 * 2-aspect signals (red, white) and distant signals (violet+white) for level crossings
 * 2-aspect simplified/temporary signal (red, green).   
-* Planned: optional extrazoom graphics
+* Planned: Extrazoom graphics. Available for colored lights, ongoing work on shunting signals
+* Planned: shadows under signals
 
 ### Use cases
 
@@ -42,7 +43,7 @@ This GRF includes railway signals used by Norwegian railway:
 * Distant level crossing signal. Violet means the level crossing signal shows red.  White means the level crossing signal shows white.
 * Simplified/temporary signal.  Red and green, like standard openttd signals. For use on sidelines with little traffic, or temporarily while maintaining the better signalling system.
 * Shunting dwarf signals.  These sits low, and have 4 white lights.  Three light patterns are used in the game:   [..] means stop, [.·] means go slow, [: ] means go. Real life also uses [·.] to indicate manual shunting without help from the signals.  
-* Combined main and shunting signal.  A main signal, with a shunting signal at the ground. To be used in front of a fork, where at least one way uses shunt signals and another uses colored signals.  
+* Combined main and shunting signal.  A main signal, with a shunting signal at the ground. To be used in front of a fork, where at least one railway uses shunt signals and another uses colored signals.  
 #### Using them in-game
 * When adding signals, 4 aspect signals are default. The signal dialog has a pull down menu where you may select the other types.
 * For easy use, use the 4-aspect signals only.  For a more varied look, consider the other variants. The 4-aspect signals are still what you want for the fastest trains.
@@ -63,7 +64,7 @@ Alternatively, recompile the newgrf without the alternative sprites blocks.
  
 
 #### Intersignal distance with aspect limited braking
-Fast trains have long braking distances.  With aspect limited braking and 4 aspect signalling, the best green signal means there are 3 intersignal distances before the train _may_ need to stop at a red light.  If the full speed braking distance is longer than that, the train cannot run at full speed.  The solution is to move the signals farther apart.
+Fast trains have long braking distances.  With aspect limited braking and 4 aspect signalling, the best green signal means there are 3 intersignal distances before the train _may_ need to stop at a red light.  If the full speed braking distance is longer than that, the train cannot run at full speed.  The solution is then to move the signals farther apart.
 
 Some experiences:
 km/h   dist
@@ -76,6 +77,14 @@ A fast train catching up with a slower one, will reach a second-best green signa
 Three aspect signalling gives only two intersignal distances before the train may have to stop, so longer gaps are necessary to allow high speed. 
 
 Two aspect signalling makes it hard to maintain high speed; a train getting a green light _may_ still need to stop at the next signal.
+
+### Differences from real signals
+* Real signals are much smaller, compared to the size of trains.  Game signals are much bigger, so you can see them and see how your railway works.
+* Real signals are controlled by more complicated logic, and with more manual input.
+* There are more real signals, but they don't fit the game very well. There are various repeater signals used in station areas, special signals for moving bridges, and signals for avalance risk. 
+* The distant signals blink in real life. A single green blinking distant signal will therefore not be mistaken for a single green main signal, as the main signal does not blink. To my knowledge, openttd cannot animate the signals in other ways than changing between aspects.  Openttd has blinking red and yellow colors; no blinking green, white or violet. Anyway, a single blinking color is not sufficient for a detailed animation. 
+* Norwegian railroad uses the single green (proceed slowly) when the train approach a mislaid switch.  The switch will then be forced into position by the train wheels. This is normal operation, and safe _if_ the train is moving slowly.  Openttd does not simulate switches in such detail; Instead, the single green is used in an aspect seqence (red, single green, double green.)
+* Distant signals do not behave perfectly, except for those sharing a mast with a main signal.  This is an openttd limitation. In particular, openttd changes the distant signal as the train pass it. That does not happen in real life. Only main signals change to "stop" as the train goes by.
 
 ### Requirements
 * This GRF requires a non-standard version of OpenTTD which supports the signal graphics and multi-aspect features such as [JGR's patchpack](https://github.com/JGRennison/OpenTTD-patches) v0.43.0 or later.
