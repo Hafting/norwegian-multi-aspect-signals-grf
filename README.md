@@ -69,9 +69,13 @@ Alternatively, recompile the newgrf without the alternative sprites blocks.
 Fast trains have long braking distances.  With aspect limited braking and 4 aspect signalling, the best green signal means there are 3 intersignal distances before the train _may_ need to stop at a red light.  If the full speed braking distance is longer than that, the train cannot run at full speed.  The solution is then to move the signals farther apart.
 
 Some experiences:
+
 km/h   dist
+
 270       8
+
 300      10
+
 320      12
 
 A fast train catching up with a slower one, will reach a second-best green signal.  With only two intersignal distances for braking, it slows down and is prevented from catching up.  Slowing instead of stopping saves energy and cost.
