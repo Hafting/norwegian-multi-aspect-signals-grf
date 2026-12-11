@@ -1,16 +1,17 @@
 # Norwegian Multi-Aspect Signals NewGRF
-![Sample image](img/norwegiansignals.png)
+![Sample image](img/norwegiansignals_ez.png)
 
 ### Features and planned features
 This GRF includes railway signals used by Norwegian railway:
 * 3-aspect main signal graphics (red, single green, double green) for path and one-way path signal types.
 * 3-aspect dwarf signals for shunting   [..]    [.·]    [: ]
 * 3-aspect distant signals, for use with 3-aspect main signals (yellow, green+yellow, green)
-* 4-aspect signal graphics consisting of a main 3-aspect signal plus a distant signal on the same mast 
-* Combined main and dwarf signal
+* 4-aspect signal graphics consisting of a main 3-aspect signal plus a distant signal on the same mast
+* Low shunting signals
+* Combined main and shunting signal
 * 2-aspect signals (red, white) and distant signals (violet+white) for level crossings
 * 2-aspect simplified/temporary signal (red, green).   
-* Planned: Extrazoom graphics. Available for colored lights, ongoing work on shunting signals
+* All available as 8-bit as well as 4×extrazoom graphics
 * Planned: shadows under signals
 
 ### Use cases
@@ -21,7 +22,7 @@ This GRF includes railway signals used by Norwegian railway:
 
 ### Details of use
 #### Why
-* Multi-aspect signals lets trains move more smoothly, increasing transport efficiency.  Consider a fast but heavy train catching up with a slower one.  With simple red and green signals, it may have to stop and wait. Then, it will spend a long time accelerating up to speed, and other trains will be delayed by this. With multi-aspect signals, the faster train get earlier warning about red lights. It gets more opportunities to reduce speed gradually instead of stopping completely. This avoids the slow start from standing still. 
+* Multi-aspect signals lets trains move more smoothly, increasing transport efficiency.  Consider a fast but heavy train catching up with a slower one.  With simple red and green signals, it may have to stop and wait. Then, it will spend a long time accelerating up to speed, and other trains will be delayed by this. With multi-aspect signals, the faster train get earlier warning about red lights. It gets more opportunities to reduce speed gradually instead of stopping completely. This may avoid the slow start from standing still. 
 * You enjoy using real-world signals
 * You like having some variety, with many different signals
 
@@ -31,13 +32,13 @@ This GRF includes railway signals used by Norwegian railway:
 * Under Vehicle→Physics:
 * Set Train acceleration mode to Realistic
 * Set Train braking model to Realistic. You can't use multi-aspect signals without this one.
-* Set Realistic train braking is aspect limited to On, for realism. Properly spaced multi-aspect signals is then needed to allow the highest speeds.
+* Set Realistic train braking is aspect limited to On, for realism. Properly spaced multi-aspect signals is then needed to allow the highest speeds. For an easier but less realistic game, drop this one.
 * Set Limit train acceleration to On
 * Optionally set the weight multiplier for freight.  That may make proper signalling more important. 
 
 #### The various signals
 * Main 3-aspect signals, as used in Norway.  These signals have 3 lamps: green at top and bottom, with a red in the middle.  Red means stop, one green means proceed slowly, two greens proceed at line speed.
-* Distant signals. These have two lamps, yellow and green.  Green only means the next main signal shows two greens.  Green and yellow means the next main signal shows a single green.  Yellow only means the next main signal is red. Trains don't stop at distant signals, but may use the information gained to adjust their speed.
+* Distant signals. These have two lamps, yellow and green.  Green only means the next main signal shows two greens.  Green and yellow warns that the next main signal shows a single green.  Yellow only means the next main signal is red. Trains don't stop at distant signals, but may use the information gained to adjust their speed.
 * 4-aspect signal. This is a main signal and a distant signal on the same pole. The main signal is topmost, the lower distant signal tells the status of the next main signal. This is the most useful signal, so it replaces the default path based signals on the signal menu.  
 * Level crossing signal. This is a red and white signal. Red means stop, white means go. Normally placed next to the level crossing
 * Distant level crossing signal. Violet means the level crossing signal shows red.  White means the level crossing signal shows white.
@@ -61,6 +62,7 @@ or
 openttd-jgrpp -b 8bpp-optimized
 
 Alternatively, recompile the newgrf without the alternative sprites blocks.
+![Sample image](img/norwegiansignals.png)
  
 
 #### Intersignal distance with aspect limited braking
