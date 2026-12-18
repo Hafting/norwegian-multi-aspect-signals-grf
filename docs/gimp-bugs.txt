@@ -1,0 +1,3 @@
+gimp messes up 8-bit PNGs when exporting. The solution: export an 8-bit pcx instead. Then convert the pcx to png using graphicsmagic like so:
+
+gm convert file.pcx file.png
