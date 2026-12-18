@@ -138,8 +138,6 @@ template template_8signals(x) {
 }
 
 
-/* compiles. Not in use yet. picks signal sprites. */
-
 /*
 End of OpenGFX2 import
 */
@@ -194,9 +192,6 @@ template tmpl_pbs4_signals(x,y) {
 }
 
 
-
-/* End of test */
-
 spriteset (signals_block_red,   "gfx/light-generic.png") { tmpl_signals(10, 50) }
 spriteset (signals_block_green, "gfx/light-generic.png") { tmpl_signals(40, 50) }
 
@@ -228,23 +223,6 @@ spriteset (signals_pbs4_yy,           "gfx/light-norwegian.png") { tmpl_pbs4_sig
 spriteset (signals_pbs4_oneway_y,     "gfx/light-norwegian.png") { tmpl_pbs4_signals(10, 548) }
 spriteset (signals_pbs4_oneway_yy,    "gfx/light-norwegian.png") { tmpl_pbs4_signals(26, 548) }
 
-/*
-//Two-lamp signals for dist.signals, level crossing and simple/tmp signals OBSOLETE
-spriteset (signals_twolamp_red,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 271) }
-spriteset (signals_twolamp_green,    "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 271) }
-spriteset (signals_twolamp_yellow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 302) }
-spriteset (signals_twolamp_yelgreen, "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 302) }
-spriteset (signals_twolamp_white,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 332) }
-spriteset (signals_twolamp_violet,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 332) }
-
-//Two-lamp oneway signals OBSOLETE
-spriteset (signals_twolamp_red_ow,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 363) }
-spriteset (signals_twolamp_green_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 363) }
-spriteset (signals_twolamp_yellow_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 394) }
-spriteset (signals_twolamp_yelgreen_ow, "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 394) }
-spriteset (signals_twolamp_white_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 424) }
-spriteset (signals_twolamp_violet_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 424) }
-*/
 
 //Some two-lamp spritesets uses the same 8bit sprites. 
 //But separate sets, for they have different 32-bit extrazoom sprites. In extrazoom, we see the 
@@ -742,7 +720,7 @@ Here: 1 for shunt, for they have 3 aspects [..]    [.·]    [: ]
       0 for simple red/green or red/white 2-aspect signals      
 
 style_no_aspect_increase
-A series of such signals do not increase the aspect from one to the next. Which is how distant signals work – repeating without affecting the state of other signals. 
+A series of such signals do not increase the aspect from one to the next. Which is how distant signals work – repeating without affecting the state of other signals.  This is also used for shunting signals. They are meant for short distance signalling only, and should not mess with the aspect of the bigger main signals.
 
 style_always_reserve_through
 Trains will always reserve through, and never stop here. Necessary for distant signals.
