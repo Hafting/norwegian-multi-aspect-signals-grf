@@ -35,6 +35,20 @@ grf {
             };
         }
     }
+    param {
+        param_blink {
+            type: int;
+            min_value: 7;
+            max_value: 8;
+            def_value: 8;
+            name: string(STR_PARAM_BLINK_NAME);
+            desc: string(STR_PARAM_BLINK_DESC);
+            names: {
+                8: string(STR_BLINKING_SIGNALS);
+                7: string(STR_FIXED_SIGNALS);
+            };
+        }
+    }
 }
 
 if (!extended_feature_test("action3_signals_custom_signal_sprites")) {
@@ -238,6 +252,10 @@ spriteset (signals_dist_yelgreen,     "gfx/light-norwegian.png") { tmpl_pbs_sign
 spriteset (signals_dist_lvl_violet,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 332) }
 spriteset (signals_dist_lvl_white,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 332) }
 
+//Blink off
+spriteset (signals_lvlcross_off,      "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 579) }
+
+
 //And again with one-way signs:
 spriteset (signals_tmp_red_ow,           "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 363) }
 spriteset (signals_tmp_green_ow,         "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 363) }
@@ -248,6 +266,11 @@ spriteset (signals_dist_yellow_ow,       "gfx/light-norwegian.png") { tmpl_pbs_s
 spriteset (signals_dist_yelgreen_ow,     "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 394) }
 spriteset (signals_dist_lvl_violet_ow,   "gfx/light-norwegian.png") { tmpl_pbs_signals(26, 424) }
 spriteset (signals_dist_lvl_white_ow,    "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 424) }
+
+//Blink off
+spriteset (signals_lvlcross_ow_off,      "gfx/light-norwegian.png") { tmpl_pbs_signals(10, 579) }
+
+
 
 //extrazoom sprites for twolamp signals
 alternative_sprites (signals_tmp_red,           ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forenkla.png") { template_8signals(0) }
@@ -266,6 +289,10 @@ alternative_sprites (signals_lvlcross_red,      ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BP
 alternative_sprites (signals_lvlcross_white,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(1) }
 alternative_sprites (signals_lvlcross_red_ow,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(3) }
 alternative_sprites (signals_lvlcross_white_ow, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(4) }
+
+alternative_sprites (signals_lvlcross_off,      ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(2) }
+alternative_sprites (signals_lvlcross_ow_off,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/planovergangsignal.png") { template_8signals(5) }
+
 
 alternative_sprites (signals_dist_lvl_violet,   ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(0) }
 alternative_sprites (signals_dist_lvl_white,    ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "gfx/forsignal-planovergang.png") { template_8signals(1) }
@@ -460,24 +487,55 @@ switch(FEAT_SIGNALS, SELF, signal_switch_tmp_pbs_oneway, [
     signals_tmp_green_ow; //GO 
 }
 
+/*
+  Signal aspect formula explained:
+  (extra_callback_info2 & 0x000000FF)
+    signal aspect number, from 0 to 6 (max 3 for 4-aspect signals)
+    This is used to pick the correct signal aspect (red, green, white, etc)
+  (animation_counter >> 1) & animation_counter & 8
+    Combines 2 bits from animation_counter. The combination is 0 3/4
+    of the time, and 8 1/4 of the time. This repeats after 0.9s.
+    This is used for blinking the signal on and off
+  (& param[2])
+    Enables or disables the blinking. It is 8 or 7. & 8
+    preserves the calculated blink number. & 7 erases it, for
+    nonblinking operation.
+
+  The fomula may yield an aspect number in the 0..5 range, that
+  the switch maps to an aspect sprite. It may add 8 for blinking,
+  yielding an "aspect" in the 8..13 range. The switch maps such
+  numbers to a "all lamps off" sprite.
+
+  The blinking idea is to have the signal blink about once per second.
+  Sadly, this doesn't work very well. Openttd updates the signal only
+  when a train is near, and rarely even then.  So the signal may
+  blink a little, before it sticks randomly in the ON or OFF state.
+
+  Nonblinking operation looks better.
+
+*/
 
 //Level crossing signals. Red or white, two-aspect
-//Note, no actual connection to any level crossing. But this is
+//Note, no in-game connection to any level crossing. But this is
 //what you see in Norway, so...
 switch(FEAT_SIGNALS, SELF, signal_switch_levelcross_pbs, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
-        (extra_callback_info2 & 0x000000FF)
+        (extra_callback_info2 & 0x000000FF) +
+        ((animation_counter >> 1) & animation_counter & 8 & param[2])
     ]) {
-    0: signals_lvlcross_red; //Level crossing closed for trains
-    signals_lvlcross_white;  //Level crossing open for trains
+    0: signals_lvlcross_red;      //Level crossing closed for trains
+    1..7:signals_lvlcross_white;  //Level crossing open for trains
+    signals_lvlcross_off;         //Other values, OFF for blinking
 }
 
 switch(FEAT_SIGNALS, SELF, signal_switch_levelcross_pbs_oneway, [
         STORE_TEMP(param[10] + (hasbit(extra_callback_info2, 24) ? 2 : 1), 0x100),
-        (extra_callback_info2 & 0x000000FF)
+        (extra_callback_info2 & 0x000000FF) +
+        ((animation_counter >> 1) & animation_counter & 8 & param[2])
     ]) {
-    0: signals_lvlcross_red_ow; //Level crossing closed for trains
-    signals_lvlcross_white_ow;  //Level crossing open for trains
+    0: signals_lvlcross_red_ow;       //Level crossing closed for trains
+    1..7: signals_lvlcross_white_ow;  //Level crossing open for trains
+    signals_lvlcross_ow_off;          //Other values, OFF for blinking
 }
 
 //Distant level crossing signals

@@ -8,9 +8,14 @@ STR_PARAM_ROUTING_RESTRICTIONS_DESC         :When enabled, signals with routing 
 
 STR_PARAM_PBS_HEIGHT_NAME                   :Path signal height
 STR_PARAM_PBS_HEIGHT_DESC                   :Whether to use normal or short path signal graphics
+STR_PARAM_BLINK_NAME                        :Blinking signals
+STR_PARAM_BLINK_DESC                        :Whether to use blinking level crossing signals. Real signals blink.  Openttd can only blink the signal when a train is near.
 STR_PBS_HEIGHT_NORMAL                       :Normal
 STR_PBS_HEIGHT_CLEARANCE                    :Depending on available vertical clearance
 STR_PBS_HEIGHT_SHORT                        :Short
+
+STR_BLINKING_SIGNALS                        :Blinking signals
+STR_FIXED_SIGNALS                           :Fixed signals
 
 STR_UNSUPPORTED_VERSION                     :Requires an OpenTTD version which supports this feature such as JGR's patchpack v0.48.0 or later.
 

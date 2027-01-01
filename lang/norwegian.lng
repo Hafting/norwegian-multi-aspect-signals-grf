@@ -9,9 +9,14 @@ STR_PARAM_ROUTING_RESTRICTIONS_DESC         :Når på, vises signaler med egne r
 
 STR_PARAM_PBS_HEIGHT_NAME                   :Signalhøyde
 STR_PARAM_PBS_HEIGHT_DESC                   :Bruke normale eller lave signaler
+STR_PARAM_BLINK_NAME                        :Blinkende signaler
+STR_PARAM_BLINK_DESC                        :Bruke blinkende eller faste planovergangsignaler. Virkelige signaler blinker. Openttd får bare til blinking når toget er nær signalet.
 STR_PBS_HEIGHT_NORMAL                       :Normal
 STR_PBS_HEIGHT_CLEARANCE                    :Avhengig av klaring
 STR_PBS_HEIGHT_SHORT                        :Kort
+
+STR_BLINKING_SIGNALS                        :Blinkende signaler
+STR_FIXED_SIGNALS                           :Faste signaler
 
 STR_UNSUPPORTED_VERSION                     :Krever en OpenTTD-version som støtter dette, som JGR's patchpack v0.48.0 eller nyere.
 
